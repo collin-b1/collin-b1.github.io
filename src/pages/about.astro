@@ -1,9 +1,6 @@
 ---
 import Card from "../components/Card.astro";
 import Layout from "../layouts/Layout.astro";
-import { Image } from "astro:assets";
-
-import emailImg from "../assets/email.png";
 ---
 
 <Layout title="about">
@@ -14,10 +11,6 @@ import emailImg from "../assets/email.png";
         and this is my personal website. This is mainly a place for me to post
         projects I'm working on and other random ideas.
       </span>
-    </Card>
-    <Card title="Contact">
-      <span slot="description">You can reach me at:</span>
-      <Image slot="media" src={emailImg} alt="Email" id="email" />
     </Card>
     <Card title="Other Links">
       <ul slot="media">
@@ -34,24 +27,3 @@ import emailImg from "../assets/email.png";
     </Card>
   </main>
 </Layout>
-
-<style>
-  #email {
-    width: auto;
-    height: 1rem;
-    image-rendering: optimizeSpeed;
-    image-rendering: -moz-crisp-edges;
-    image-rendering: -o-crisp-edges;
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: pixelated;
-    image-rendering: optimize-contrast;
-    -ms-interpolation-mode: nearest-neighbor;
-  }
-
-  /* @media (prefers-color-scheme: dark) { */
-  #email {
-    -webkit-filter: invert(1);
-    filter: invert(1);
-  }
-  /* } */
-</style>

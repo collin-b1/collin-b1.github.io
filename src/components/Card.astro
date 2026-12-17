@@ -38,12 +38,11 @@ const { title } = Astro.props;
     > p {
       color: var(--color-text-secondary);
       flex: 1;
-      text-align: justify;
-      text-justify: inter-word;
     }
   }
 
-  .media :global(img) {
+  .media :global(img),
+  .media :global(video) {
     width: 100%;
     height: auto;
     display: block;

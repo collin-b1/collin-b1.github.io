@@ -2,20 +2,19 @@
 import Layout from "../layouts/Layout.astro";
 import Card from "../components/Card.astro";
 import CardFooter from "../components/CardFooter.astro";
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 
 import gameboyDemo from "../assets/gameboy_demo.png";
 import bassgptDemo from "../assets/bassgpt_demo.jpg";
 import sourcemanDemo from "../assets/sourceman_demo.png";
-import synergyDemo from "../assets/synergy_demo.gif";
+import synergyVideo from "../assets/synergy_demo.mp4";
+import synergyPosterSrc from "../assets/synergy_poster.png";
 
-import arduinoIcon from "../assets/arduino-logo.svg";
-import cppIcon from "../assets/cpp-logo.svg";
-import javaIcon from "../assets/java-logo.svg";
-import tsIcon from "../assets/ts-logo.svg";
-import reactIcon from "../assets/react-logo.svg";
-import viteIcon from "../assets/vitejs-logo.svg";
-import qtIcon from "../assets/qt-logo.svg";
+const synergyPoster = await getImage({ src: synergyPosterSrc, format: "webp" });
+
+// Card images are ~360px wide in the 3-column layout, half the viewport in
+// the 2-column layout, and the full viewport on phones.
+const cardSizes = "(min-width: 960px) 360px, (min-width: 480px) 50vw, 100vw";
 ---
 
 <Layout title="projects">
@@ -35,18 +34,7 @@ import qtIcon from "../assets/qt-logo.svg";
             label: "GitHub",
           },
         ]}
-        icons={[
-          {
-            href: "https://en.wikipedia.org/wiki/C%2B%2B",
-            imgSrc: cppIcon,
-            alt: "C++",
-          },
-          {
-            href: "https://www.qt.io/product/qt6",
-            imgSrc: qtIcon,
-            alt: "Qt6",
-          },
-        ]}
+        tags={["C++", "Qt6"]}
       />
     </Card>
 
@@ -58,7 +46,13 @@ import qtIcon from "../assets/qt-logo.svg";
         >Most Useless Hack</strong> category.
       </span>
       <div slot="media">
-        <Image src={bassgptDemo} alt="BassGPT Demo" loading="lazy" />
+        <Image
+          src={bassgptDemo}
+          alt="BassGPT Demo"
+          loading="lazy"
+          widths={[400, 800, 1200]}
+          sizes={cardSizes}
+        />
       </div>
       <CardFooter
         slot="footer"
@@ -66,23 +60,7 @@ import qtIcon from "../assets/qt-logo.svg";
           { href: "https://devpost.com/software/bassgpt", label: "Devpost" },
           { href: "https://github.com/collin-b1/rev-uc-2025", label: "GitHub" },
         ]}
-        icons={[
-          {
-            href: "https://www.arduino.cc/",
-            imgSrc: arduinoIcon,
-            alt: "Arduino",
-          },
-          {
-            href: "https://en.wikipedia.org/wiki/C%2B%2B",
-            imgSrc: cppIcon,
-            alt: "C++",
-          },
-          {
-            href: "https://en.wikipedia.org/wiki/Java_%28programming_language%29",
-            imgSrc: javaIcon,
-            alt: "Java",
-          },
-        ]}
+        tags={["Arduino", "C++", "Java"]}
       />
     </Card>
 
@@ -95,7 +73,17 @@ import qtIcon from "../assets/qt-logo.svg";
         custom levels.
       </span>
       <div slot="media">
-        <Image src={synergyDemo} alt="Synergy Demo" loading="lazy" />
+        <video
+          class="autoplay-demo"
+          src={synergyVideo}
+          poster={synergyPoster.src}
+          width={synergyPosterSrc.width}
+          height={synergyPosterSrc.height}
+          autoplay
+          muted
+          loop
+          playsinline
+          aria-label="Synergy Demo"></video>
       </div>
       <CardFooter
         slot="footer"
@@ -103,23 +91,7 @@ import qtIcon from "../assets/qt-logo.svg";
           { href: "https://collinb.me/synergy/", label: "Live Demo" },
           { href: "https://github.com/collin-b1/synergy", label: "GitHub" },
         ]}
-        icons={[
-          {
-            href: "https://www.typescriptlang.org/",
-            imgSrc: tsIcon,
-            alt: "Typescript",
-          },
-          {
-            href: "https://react.dev/",
-            imgSrc: reactIcon,
-            alt: "React",
-          },
-          {
-            href: "https://vitejs.dev/",
-            imgSrc: viteIcon,
-            alt: "Vite",
-          },
-        ]}
+        tags={["TypeScript", "React", "Vite"]}
       />
     </Card>
 
@@ -140,22 +112,31 @@ import qtIcon from "../assets/qt-logo.svg";
             label: "GitHub",
           },
         ]}
-        icons={[
-          {
-            href: "https://en.wikipedia.org/wiki/Java_%28programming_language%29",
-            imgSrc: javaIcon,
-            alt: "Java",
-          },
-        ]}
+        tags={["Java"]}
       />
     </Card>
   </main>
 </Layout>
 
+<script>
+  // Respect the reduced-motion setting: stop autoplaying demos and give the
+  // visitor controls to play them on demand.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (const video of document.querySelectorAll<HTMLVideoElement>(
+      "video.autoplay-demo",
+    )) {
+      video.autoplay = false;
+      video.pause();
+      video.currentTime = 0;
+      video.controls = true;
+    }
+  }
+</script>
+
 <style lang="scss">
   main {
     display: grid;
-    grid-template-columns: 1;
+    grid-template-columns: minmax(0, 1fr);
     margin-bottom: 1rem;
   }
 
