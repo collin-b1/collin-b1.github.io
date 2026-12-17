@@ -11,24 +11,28 @@
   --screen-md: #{$screen-md};
   --screen-lg: #{$screen-lg};
 
+  color-scheme: dark light;
+
   --color-bg: #141414;
   --color-fg: #1f1f1f;
   --color-text: #e9e9e9;
-  --color-title: #f5f5f5;
   --color-text-secondary: #9a9a88;
   --color-link: #5b9dff;
   --color-tag-bg: #2a2a2a;
   --color-tag-text: #b0b0b0;
 }
 
-/* @media (prefers-color-scheme: light) {
+@media (prefers-color-scheme: light) {
   :root {
-    --color-bg: #ffffe1;
-    --color-fg: #f5f5d5;
-    --color-text: #141414;
-    --color-title: #0c0c0c;
+    --color-bg: #fbfbec;
+    --color-fg: #f0f0d8;
+    --color-text: #1a1a1a;
+    --color-text-secondary: #5c5c4a;
+    --color-link: #0b57d0;
+    --color-tag-bg: #e2e2c4;
+    --color-tag-text: #3d3d30;
   }
-} */
+}
 
 body {
   font-family: "Noto Sans Display Variable", sans-serif;
@@ -49,8 +53,6 @@ body {
     max-width: var(--screen-lg);
     margin: 0 auto;
 
-    // Cards are full-bleed on phones; once they sit side by side, keep them
-    // off the window edges.
     @include sm {
       width: calc(100% - 2rem);
     }
@@ -60,6 +62,17 @@ body {
     margin-top: 1rem;
     margin-bottom: 0.5rem;
     padding: 0.5rem 1.5rem;
+
+    h1 a,
+    h1 a:visited {
+      color: inherit;
+    }
+
+    nav a[aria-current="page"] {
+      color: var(--color-text);
+      text-decoration: underline 2px var(--color-link);
+      text-underline-offset: 0.3em;
+    }
   }
 
   > main {
@@ -119,11 +132,5 @@ ul.links {
     color: var(--color-text-secondary);
     content: "/";
     margin: 0 0.5rem;
-  }
-}
-
-@include lg {
-  .technologies {
-    justify-content: flex-end;
   }
 }

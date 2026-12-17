@@ -1,0 +1,54 @@
+---
+import { Image, getImage } from "astro:assets";
+import type { ProjectMedia } from "../data/projects";
+
+interface Props {
+  media: ProjectMedia;
+}
+
+const { media } = Astro.props;
+
+const cardSizes = "(min-width: 960px) 360px, (min-width: 480px) 50vw, 100vw";
+
+const responsive =
+  media.type === "image" && media.src.width > 1200
+    ? { widths: [400, 800, 1200], sizes: cardSizes }
+    : {};
+
+const poster =
+  media.type === "video"
+    ? await getImage({ src: media.poster, format: "webp" })
+    : undefined;
+---
+
+<div>
+  {media.type === "image" ? (
+    <Image src={media.src} alt={media.alt} loading="lazy" {...responsive} />
+  ) : (
+    <video
+      class="autoplay-demo"
+      src={media.src}
+      poster={poster?.src}
+      width={media.poster.width}
+      height={media.poster.height}
+      autoplay
+      muted
+      loop
+      playsinline
+      aria-label={media.label}
+    />
+  )}
+</div>
+
+<script>
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (const video of document.querySelectorAll<HTMLVideoElement>(
+      "video.autoplay-demo",
+    )) {
+      video.autoplay = false;
+      video.pause();
+      video.currentTime = 0;
+      video.controls = true;
+    }
+  }
+</script>

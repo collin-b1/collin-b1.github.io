@@ -2,136 +2,21 @@
 import Layout from "../layouts/Layout.astro";
 import Card from "../components/Card.astro";
 import CardFooter from "../components/CardFooter.astro";
-import { Image, getImage } from "astro:assets";
-
-import gameboyDemo from "../assets/gameboy_demo.png";
-import bassgptDemo from "../assets/bassgpt_demo.jpg";
-import sourcemanDemo from "../assets/sourceman_demo.png";
-import synergyVideo from "../assets/synergy_demo.mp4";
-import synergyPosterSrc from "../assets/synergy_poster.png";
-
-const synergyPoster = await getImage({ src: synergyPosterSrc, format: "webp" });
-
-// Card images are ~360px wide in the 3-column layout, half the viewport in
-// the 2-column layout, and the full viewport on phones.
-const cardSizes = "(min-width: 960px) 360px, (min-width: 480px) 50vw, 100vw";
+import ProjectMedia from "../components/ProjectMedia.astro";
+import { projects } from "../data/projects";
 ---
 
 <Layout title="projects">
   <main>
-    <Card title="Gameboy Emulator">
-      <span slot="description">
-        Gameboy emulator written in C++ with Qt6 for the UI.
-      </span>
-      <div slot="media">
-        <Image src={gameboyDemo} alt="Gameboy Emulator Demo" loading="lazy" />
-      </div>
-      <CardFooter
-        slot="footer"
-        links={[
-          {
-            href: "https://github.com/collin-b1/gameboy-emulator",
-            label: "GitHub",
-          },
-        ]}
-        tags={["C++", "Qt6"]}
-      />
-    </Card>
-
-    <Card title="BassGPT (RevolutionUC 2025)">
-      <span slot="description">
-        Big Mouth Billy Bass modded to take user input and respond using Google
-        Gemini and ElevenLabs text-to-speech. TTS file is processed and movement
-        data is sent to ESP8266 through webserver to fish. Winner of <strong
-        >Most Useless Hack</strong> category.
-      </span>
-      <div slot="media">
-        <Image
-          src={bassgptDemo}
-          alt="BassGPT Demo"
-          loading="lazy"
-          widths={[400, 800, 1200]}
-          sizes={cardSizes}
-        />
-      </div>
-      <CardFooter
-        slot="footer"
-        links={[
-          { href: "https://devpost.com/software/bassgpt", label: "Devpost" },
-          { href: "https://github.com/collin-b1/rev-uc-2025", label: "GitHub" },
-        ]}
-        tags={["Arduino", "C++", "Java"]}
-      />
-    </Card>
-
-    <Card title="Synergy">
-      <span slot="description">
-        Tile-moving puzzle game based on the classic <a
-          href="https://legacy.thinkfun.com/wp-content/uploads/2017/01/ALL-Lunar-6802-Instructions-Updated.pdf"
-          >Lunar Landing</a
-        > puzzle. It features 21 base levels and a level editor for creating and sharing
-        custom levels.
-      </span>
-      <div slot="media">
-        <video
-          class="autoplay-demo"
-          src={synergyVideo}
-          poster={synergyPoster.src}
-          width={synergyPosterSrc.width}
-          height={synergyPosterSrc.height}
-          autoplay
-          muted
-          loop
-          playsinline
-          aria-label="Synergy Demo"></video>
-      </div>
-      <CardFooter
-        slot="footer"
-        links={[
-          { href: "https://collinb.me/synergy/", label: "Live Demo" },
-          { href: "https://github.com/collin-b1/synergy", label: "GitHub" },
-        ]}
-        tags={["TypeScript", "React", "Vite"]}
-      />
-    </Card>
-
-    <Card title="SourceMan">
-      <span slot="description">
-        Allows you to play hangman inside the console of Source Engine games. It
-        communicates with the game by reading and writing configuration files to
-        the game's cfg folder.
-      </span>
-      <div slot="media">
-        <Image src={sourcemanDemo} alt="SourceMan Demo" loading="lazy" />
-      </div>
-      <CardFooter
-        slot="footer"
-        links={[
-          {
-            href: "https://github.com/collin-b1/SourceMan/",
-            label: "GitHub",
-          },
-        ]}
-        tags={["Java"]}
-      />
-    </Card>
+    {projects.map((project) => (
+      <Card title={project.title}>
+        <span slot="description" set:html={project.description} />
+        <ProjectMedia slot="media" media={project.media} />
+        <CardFooter slot="footer" links={project.links} tags={project.tags} />
+      </Card>
+    ))}
   </main>
 </Layout>
-
-<script>
-  // Respect the reduced-motion setting: stop autoplaying demos and give the
-  // visitor controls to play them on demand.
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    for (const video of document.querySelectorAll<HTMLVideoElement>(
-      "video.autoplay-demo",
-    )) {
-      video.autoplay = false;
-      video.pause();
-      video.currentTime = 0;
-      video.controls = true;
-    }
-  }
-</script>
 
 <style lang="scss">
   main {
